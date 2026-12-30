@@ -14,12 +14,12 @@ export async function requireUser(req: any) {
 export async function gemini(parts: any[]) {
   const key = process.env.GEMINI_API_KEY
   if (!key) throw new Error('AI সেবা এখনো চালু হয়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।')
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({ contents: [{ parts }] })
   })
-  if (!r.ok) throw new Error('AI সেবা থেকে উত্তর পাওয়া যায়নি।')
+  if (!r.ok) { console.error('Gemini error', r.status, (await r.text()).slice(0,500)); throw new Error('AI সেবা থেকে উত্তর পাওয়া যায়নি।') }
   const j: any = await r.json()
   return j.candidates?.[0]?.content?.parts?.map((p: any) => p.text || '').join('') || ''
 }
