@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Sprout, LayoutDashboard, Map, ScanLine, FolderLock, ShieldAlert, MessageCircle, Calculator, Settings as SettingsIcon, Plus, Trash2, Pencil, Search, Download, Eye, LogOut, X } from 'lucide-react'
 import { supabase, supabaseConfigured } from './supabase'
+import { heroImage } from './hero'
 
 type Page = 'dashboard'|'land'|'scanner'|'locker'|'risk'|'assistant'|'calculator'|'settings'
 type View = 'landing'|'auth'|'app'|'privacy'|'terms'|'contact'
@@ -49,7 +50,7 @@ export default function App(){
 
 function Landing({go,guest}:{go:(v:View)=>void;guest:()=>void}){
   const feats=[['আমার জমি','জেলা, উপজেলা, মৌজা, JL, খতিয়ান ও দাগসহ জমির তথ্য সাজিয়ে রাখুন।'],['AI নথি স্ক্যানার','দলিল ও খতিয়ানের ছবি/PDF থেকে খসড়া তথ্য পড়ে দেয় — যাচাই করে সংরক্ষণ করুন।'],['ডিজিটাল লকার','নথি private storage-এ নিরাপদে থাকবে, শুধু আপনিই দেখতে পারবেন।'],['ঝুঁকি বিশ্লেষণ','নাম, খতিয়ান, দাগ ও পরিমাণের অমিল প্রাথমিকভাবে ধরিয়ে দেয়।'],['বাংলা AI সহকারী','নামজারি, খতিয়ান, খাজনা নিয়ে সহজ বাংলায় উত্তর, সরকারি সূত্রসহ।'],['জমির হিসাব','শতাংশ, কাঠা, বিঘা, একর ও বর্গফুটের হিসাব এক ক্লিকে।']]
-  return <div><section className="hero"><nav className="nav"><Logo/><div className="row"><button className="btn ghost" style={{color:'#fff',borderColor:'#ffffff66'}} onClick={()=>go('auth')}>লগইন</button><button className="btn" onClick={()=>go('auth')}>শুরু করুন</button></div></nav>
+  return <div><section className="hero" style={{backgroundImage:`linear-gradient(rgba(15,42,67,.55),rgba(20,83,45,.55)),url(${heroImage})`}}><nav className="nav"><Logo/><div className="row"><button className="btn ghost" style={{color:'#fff',borderColor:'#ffffff66'}} onClick={()=>go('auth')}>লগইন</button><button className="btn" onClick={()=>go('auth')}>শুরু করুন</button></div></nav>
   <div className="hero-mid"><h1>আপনার জমির সব তথ্য,<br/>এখন এক জায়গায়</h1><p>আপনার জমি, আপনার তথ্য, আপনার নিয়ন্ত্রণ।</p>
   <div className="row" style={{justifyContent:'center'}}><button className="btn" onClick={()=>go('auth')}>ফ্রি অ্যাকাউন্ট খুলুন</button><button className="btn ghost" style={{color:'#fff',borderColor:'#ffffff66'}} onClick={guest}>অতিথি হিসেবে দেখুন</button></div></div></section>
   <section className="wrap"><h2>যা যা পাবেন</h2><div className="grid">{feats.map(([t,d])=><div className="card" key={t}><h3>{t}</h3><p className="muted">{d}</p></div>)}</div>
